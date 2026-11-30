@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<title>Decode Text Effect</title>
+
+<style>
+body {
+    background: #101820;
+    color: #74b74b;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h1 {
+    font-size: 45px;
+    text-shadow: 0 0 15px #74b74b;
+    letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="text">ТЪРНОВГРАД</h1>
+
+<script>
+const element = document.getElementById("text");
+const originalText = element.textContent;
+
+const symbols = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
+
+function decodeText() {
+    let iteration = 0;
+
+    const interval = setInterval(() => {
+        element.textContent = originalText
+            .split("")
+            .map((letter, index) => {
+                if (index < iteration) {
+                    return originalText[index];
+                }
+
+                return symbols[
+                    Math.floor(Math.random() * symbols.length)
+                ];
+            })
+            .join("");
+
+        iteration += 0.25;
+
+        if (iteration >= originalText.length) {
+            clearInterval(interval);
+            element.textContent = originalText;
+        }
+    }, 40);
+}
+
+decodeText();
+</script>
+
+</body>
+</html>
